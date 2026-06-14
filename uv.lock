@@ -15,5 +15,22 @@ source = { virtual = "debuginfo-proxy" }
 
 [[package]]
 name = "fetch-debuginfo-files"
-version = "0.1.0"
-source = { virtual = "fetch-debuginfo-files" }
+source = { editable = "fetch-debuginfo-files" }
+
+[package.optional-dependencies]
+colored-logging = [
+    { name = "yacl" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "yacl", marker = "extra == 'colored-logging'" }]
+provides-extras = ["colored-logging"]
+
+[[package]]
+name = "yacl"
+version = "0.6.1"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/63/76/819aa86c9637fb171ff0bc2f28b581b390439e761670224b6210d37fcb4e/yacl-0.6.1.tar.gz", hash = "sha256:e8e3b4c4af18b684b9db0dedf2f5dd370c5fd3301f5ba2650702402aef0de75e", size = 10432, upload-time = "2025-02-18T09:47:33.706Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/b3/9b/70b5fb0ba0e8d913f5470b676bda8f6b0823c29af544d9638463b9d123a5/yacl-0.6.1-py3-none-any.whl", hash = "sha256:e70c3b88425dcf46d5b413651ec30ab76d0d08b63b095b12a10a2cce1f01b5d0", size = 10285, upload-time = "2025-02-18T09:47:31.433Z" },
+]

@@ -1,7 +1,29 @@
 [project]
 name = "fetch-debuginfo-files"
-version = "0.1.0"
-description = "Add your description here"
-readme = "README.md"
+description = "Fetches debuginfo files from an upstream server and adds them to a Git repository."
 requires-python = ">=3.14"
+license = "MIT"
+authors = [
+    {name = "Ingo Meyer", email = "IJ_M@gmx.de" }
+]
+maintainers = [
+    {name = "Ingo Meyer", email = "IJ_M@gmx.de" }
+]
 dependencies = []
+dynamic = ["version"]
+
+[project.optional-dependencies]
+colored-logging = ["yacl"]
+
+[project.urls]
+"Homepage" = "https://github.com/IngoMeyer441/debuginfo-proxy"
+
+[project.scripts]
+fetch-debuginfo-files = "fetch_debuginfo_files:main"
+
+[build-system]
+requires = ["setuptools>=77.0.3", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.dynamic]
+version = {attr = "fetch_debuginfo_files.__version__"}
