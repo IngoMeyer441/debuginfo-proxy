@@ -10,8 +10,16 @@ members = [
 
 [[package]]
 name = "debuginfo-proxy"
-version = "0.1.0"
-source = { virtual = "debuginfo-proxy" }
+source = { editable = "debuginfo-proxy" }
+
+[package.optional-dependencies]
+colored-logging = [
+    { name = "yacl" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "yacl", marker = "extra == 'colored-logging'" }]
+provides-extras = ["colored-logging"]
 
 [[package]]
 name = "fetch-debuginfo-files"

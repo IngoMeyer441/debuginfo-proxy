@@ -1,7 +1,29 @@
 [project]
 name = "debuginfo-proxy"
-version = "0.1.0"
-description = "Add your description here"
-readme = "README.md"
+description = "A simple proxy debuginfo server for Manjaro Linux. "
 requires-python = ">=3.14"
+license = "MIT"
+authors = [
+    {name = "Ingo Meyer", email = "IJ_M@gmx.de" }
+]
+maintainers = [
+    {name = "Ingo Meyer", email = "IJ_M@gmx.de" }
+]
 dependencies = []
+dynamic = ["version"]
+
+[project.optional-dependencies]
+colored-logging = ["yacl"]
+
+[project.urls]
+"Homepage" = "https://github.com/IngoMeyer441/debuginfo-proxy"
+
+[project.scripts]
+debuginfo-proxy = "debuginfo_proxy:main"
+
+[build-system]
+requires = ["setuptools>=77.0.3", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.dynamic]
+version = {attr = "debuginfo_proxy.__version__"}
