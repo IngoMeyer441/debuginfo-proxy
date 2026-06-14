@@ -1,0 +1,31 @@
+# Maintainer: Ingo Meyer <IJ_M@gmx.de>
+
+pkgname="fetch-debuginfo-files-git"
+pkgver=0.1.0.r0.g2d1ff59
+pkgrel=1
+pkgdesc="Fetch debuginfo files from an upstream server and add them to a Git repository."
+arch=("any")
+url="https://github.com/IngoMeyer441/debuginfo-proxy"
+license=("MIT")
+depends=("python")
+makedepends=("git" "python-build" "python-installer" "python-setuptools" "python-wheel")
+optdepends=("python-yacl: colored logging")
+provides=("${pkgname%-*}=${pkgver}")
+conflicts=("${pkgname%-*}")
+source=("${pkgname%-*}::git+https://github.com/IngoMeyer441/debuginfo-proxy.git#branch=master")
+sha256sums=("SKIP")
+
+pkgver() {
+    cd "${srcdir}/${pkgname%-*}" || return
+    git describe --long --tags | sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g'
+}
+
+build() {
+    cd "${srcdir}/${pkgname%-*}/${pkgname%-*}" || return
+    python -m build --wheel --no-isolation
+}
+
+package() {
+    cd "${srcdir}/${pkgname%-*}/${pkgname%-*}" || return
+    python -m installer --destdir="${pkgdir}" dist/*.whl
+}

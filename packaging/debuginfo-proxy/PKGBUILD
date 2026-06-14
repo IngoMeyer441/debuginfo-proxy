@@ -1,0 +1,53 @@
+# Maintainer: Ingo Meyer <IJ_M@gmx.de>
+
+pkgname="debuginfo-proxy-git"
+pkgver=0.1.0.r0.g2d1ff59
+pkgrel=1
+pkgdesc="A simple proxy debuginfo server for Manjaro Linux."
+arch=("any")
+url="https://github.com/IngoMeyer441/debuginfo-proxy"
+license=("MIT")
+depends=("python")
+makedepends=("git" "python-build" "python-installer" "python-setuptools" "python-wheel")
+optdepends=("python-yacl: colored logging")
+provides=("${pkgname%-*}=${pkgver}")
+conflicts=("${pkgname%-*}")
+source=("${pkgname%-*}::git+https://github.com/IngoMeyer441/debuginfo-proxy.git#branch=master")
+sha256sums=("SKIP")
+
+pkgver() {
+    cd "${srcdir}/${pkgname%-*}" || return
+    git describe --long --tags | sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g'
+}
+
+build() {
+    cd "${srcdir}/${pkgname%-*}/${pkgname%-*}" || return
+    python -m build --wheel --no-isolation
+}
+
+package() {
+    cd "${srcdir}/${pkgname%-*}/${pkgname%-*}" || return
+    python -m installer --destdir="${pkgdir}" dist/*.whl
+    mkdir -p "${pkgdir}/usr/lib/systemd/system"
+    # editorconfig-checker-disable
+    cat >"${pkgdir}/usr/lib/systemd/system/debuginfo-proxy.socket" <<-EOF
+		[Unit]
+        Description=${pkgdesc} (socket)
+
+		[Socket]
+		ListenStream=10081
+		Accept=no
+
+		[Install]
+		WantedBy=sockets.target
+	EOF
+    cat >"${pkgdir}/usr/lib/systemd/system/debuginfo-proxy.service" <<-EOF
+		[Unit]
+        Description=${pkgdesc} (service)
+
+		[Service]
+		Type=exec
+		ExecStart=/usr/bin/debuginfo-proxy --verbose
+	EOF
+    # editorconfig-checker-enable
+}

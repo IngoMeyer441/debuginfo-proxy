@@ -55,4 +55,8 @@ git-hooks-install: install-pre-commit
 	@"$(PRECOMMIT_ENV)/bin/pre-commit" install --hook-type pre-commit && \
 	"$(PRECOMMIT_ENV)/bin/pre-commit" install --hook-type commit-msg
 
-.PHONY: no-default check-git check-python check git-hooks-install
+package:
+	cd packaging/debuginfo-proxy && makepkg -s
+	cd packaging/fetch-debuginfo-files && makepkg -s
+
+.PHONY: no-default check-git check-python check git-hooks-install package
