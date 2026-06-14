@@ -1,0 +1,19 @@
+version = 1
+revision = 3
+requires-python = ">=3.14"
+
+[manifest]
+members = [
+    "debuginfo-proxy",
+    "fetch-debuginfo-files",
+]
+
+[[package]]
+name = "debuginfo-proxy"
+version = "0.1.0"
+source = { virtual = "debuginfo-proxy" }
+
+[[package]]
+name = "fetch-debuginfo-files"
+version = "0.1.0"
+source = { virtual = "fetch-debuginfo-files" }
